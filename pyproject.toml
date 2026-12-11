@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dota2bot"
+version = "0.1.0"
+description = "Screen-first Dota 2 AI research prototype"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-2.0-only" }
+dependencies = [
+    "mss>=9.0,<11",
+    "numpy>=1.26,<3",
+    "opencv-python>=4.9,<5",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
