@@ -31,7 +31,7 @@ pip install -e .
 **Linux / macOS**
 ```bash
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Run
