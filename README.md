@@ -25,7 +25,7 @@ Activate the environment, then install dependencies:
 **Windows PowerShell**
 ```powershell
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -e .
 ```
 
 **Linux / macOS**
