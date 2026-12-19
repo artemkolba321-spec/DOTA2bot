@@ -19,7 +19,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data",
         type=Path,
-        default=Path("dataset/dota2_lasthitter/data.yaml"),
+        default=Path("Dataset/data.yaml"),
         help="Path to the dataset data.yaml file.",
     )
     parser.add_argument("--model", default="yolov8n.pt", help="Starting YOLO model.")
