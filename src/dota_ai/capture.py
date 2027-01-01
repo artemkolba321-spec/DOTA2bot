@@ -39,8 +39,9 @@ class ScreenCapture:
 
     def grab(self) -> np.ndarray:
         """Return one frame as an OpenCV-compatible BGR array."""
+        # MSS returns BGRA pixels. Drop alpha but preserve BGR channel order.
         raw = np.asarray(self._sct.grab(self._monitor))
-        return raw[:, :, :3][:, :, ::-1].copy()
+        return raw[:, :, :3].copy()
 
     def close(self) -> None:
         """Release the underlying screen-capture resources."""
