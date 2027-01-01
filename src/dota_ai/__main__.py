@@ -9,6 +9,7 @@ import cv2
 import mss
 
 from dota_ai.capture import ScreenCapture
+from dota_ai.collector import record_screen
 
 
 def parse_args() -> argparse.Namespace:
@@ -26,6 +27,23 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Print connected monitors and exit.",
     )
+    parser.add_argument(
+        "--record",
+        action="store_true",
+        help="Record full-screen PNG frames for dataset creation.",
+    )
+    parser.add_argument(
+        "--fps",
+        type=float,
+        default=1.0,
+        help="Recording rate from 0.1 to 10 frames per second (default: 1).",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("datasets/raw"),
+        help="Root directory for recording sessions (default: datasets/raw).",
+    )
     return parser.parse_args()
 
 
@@ -38,18 +56,12 @@ def list_monitors() -> None:
             )
 
 
-def main() -> int:
-    args = parse_args()
-
-    if args.list_monitors:
-        list_monitors()
-        return 0
-
+def preview(monitor_index: int) -> int:
     output_dir = Path("screenshots")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        with ScreenCapture(args.monitor) as capture:
+        with ScreenCapture(monitor_index) as capture:
             print("DOTA2bot screen preview started. Press 'q' to quit, 's' to save.")
             print(f"Monitor: {capture.monitor_info}")
 
@@ -74,6 +86,23 @@ def main() -> int:
         cv2.destroyAllWindows()
 
     return 0
+
+
+def main() -> int:
+    args = parse_args()
+
+    if args.list_monitors:
+        list_monitors()
+        return 0
+
+    try:
+        if args.record:
+            record_screen(args.monitor, args.fps, args.output)
+            return 0
+        return preview(args.monitor)
+    except (ValueError, OSError) as exc:
+        print(f"Screen capture error: {exc}")
+        return 1
 
 
 if __name__ == "__main__":
